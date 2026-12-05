@@ -1,0 +1,355 @@
+# PIPELINE DEFINITION
+# Name: set6-water-quality-ml-pipeline
+# Description: End-to-end MLOps pipeline for Set 6 Water Quality Classification.
+# Inputs:
+#    input_csv: str [Default: 'data/set6_water_quality.csv']
+components:
+  comp-evaluate-model-component:
+    executorLabel: exec-evaluate-model-component
+    inputDefinitions:
+      artifacts:
+        test_dataset:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        trained_model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+    outputDefinitions:
+      artifacts:
+        eval_metrics:
+          artifactType:
+            schemaTitle: system.Metrics
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRUCT
+  comp-load-data-component:
+    executorLabel: exec-load-data-component
+    inputDefinitions:
+      parameters:
+        input_csv:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        cleaned_dataset:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRUCT
+  comp-preprocess-data-component:
+    executorLabel: exec-preprocess-data-component
+    inputDefinitions:
+      artifacts:
+        cleaned_dataset:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        random_state:
+          defaultValue: 42.0
+          isOptional: true
+          parameterType: NUMBER_INTEGER
+        test_size:
+          defaultValue: 0.2
+          isOptional: true
+          parameterType: NUMBER_DOUBLE
+    outputDefinitions:
+      artifacts:
+        test_dataset:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+        train_dataset:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRUCT
+  comp-train-model-component:
+    executorLabel: exec-train-model-component
+    inputDefinitions:
+      artifacts:
+        train_dataset:
+          artifactType:
+            schemaTitle: system.Dataset
+            schemaVersion: 0.0.1
+    outputDefinitions:
+      artifacts:
+        trained_model:
+          artifactType:
+            schemaTitle: system.Model
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRUCT
+deploymentSpec:
+  executors:
+    exec-evaluate-model-component:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - evaluate_model_component
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'pandas==2.3.2'\
+          \ 'scikit-learn==1.7.2' 'joblib==1.5.2' 'numpy==2.2.6'  &&  python3 -m pip\
+          \ install --quiet --no-warn-script-location 'kfp==2.17.0' '--no-deps' 'typing-extensions>=3.7.4,<5;\
+          \ python_version<\"3.9\"' && \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef evaluate_model_component(\n    test_dataset: Input[Dataset],\n\
+          \    trained_model: Input[Model],\n    eval_metrics: Output[Metrics],\n\
+          ) -> dict:\n    \"\"\"Component 4: Evaluate trained model on test set and\
+          \ log metrics.\"\"\"\n    import joblib\n    import pandas as pd\n    from\
+          \ sklearn.metrics import (\n        accuracy_score,\n        confusion_matrix,\n\
+          \        f1_score,\n        precision_score,\n        recall_score,\n  \
+          \  )\n\n    test_df = pd.read_csv(test_dataset.path)\n    X_test = test_df.drop(columns=[\"\
+          target\"])\n    y_test = test_df[\"target\"].astype(int)\n\n    model =\
+          \ joblib.load(trained_model.path)\n    y_pred = model.predict(X_test)\n\n\
+          \    acc = float(accuracy_score(y_test, y_pred))\n    prec = float(precision_score(y_test,\
+          \ y_pred, average=\"weighted\", zero_division=0))\n    rec = float(recall_score(y_test,\
+          \ y_pred, average=\"weighted\", zero_division=0))\n    f1 = float(f1_score(y_test,\
+          \ y_pred, average=\"weighted\", zero_division=0))\n    cm = confusion_matrix(y_test,\
+          \ y_pred).tolist()\n\n    eval_metrics.log_metric(\"accuracy\", acc)\n \
+          \   eval_metrics.log_metric(\"precision\", prec)\n    eval_metrics.log_metric(\"\
+          recall\", rec)\n    eval_metrics.log_metric(\"f1_score\", f1)\n\n    return\
+          \ {\n        \"accuracy\": round(acc, 4),\n        \"precision\": round(prec,\
+          \ 4),\n        \"recall\": round(rec, 4),\n        \"f1_score\": round(f1,\
+          \ 4),\n        \"confusion_matrix\": cm,\n    }\n\n"
+        image: python:3.11-slim
+    exec-load-data-component:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - load_data_component
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'pandas==2.3.2'\
+          \ 'scikit-learn==1.7.2' 'joblib==1.5.2' 'numpy==2.2.6'  &&  python3 -m pip\
+          \ install --quiet --no-warn-script-location 'kfp==2.17.0' '--no-deps' 'typing-extensions>=3.7.4,<5;\
+          \ python_version<\"3.9\"' && \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef load_data_component(\n    input_csv: str,\n    cleaned_dataset:\
+          \ Output[Dataset],\n) -> dict:\n    \"\"\"Component 1: Load raw water-quality\
+          \ CSV, deduplicate exact records, and persist output.\"\"\"\n    import\
+          \ pandas as pd\n\n    df = pd.read_csv(input_csv)\n    raw_rows = len(df)\n\
+          \    df_clean = df.drop_duplicates().reset_index(drop=True)\n    df_clean.to_csv(cleaned_dataset.path,\
+          \ index=False)\n    return {\n        \"raw_rows\": int(raw_rows),\n   \
+          \     \"clean_rows\": int(len(df_clean)),\n        \"duplicates_removed\"\
+          : int(raw_rows - len(df_clean)),\n        \"columns\": list(df_clean.columns),\n\
+          \    }\n\n"
+        image: python:3.11-slim
+    exec-preprocess-data-component:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - preprocess_data_component
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'pandas==2.3.2'\
+          \ 'scikit-learn==1.7.2' 'joblib==1.5.2' 'numpy==2.2.6'  &&  python3 -m pip\
+          \ install --quiet --no-warn-script-location 'kfp==2.17.0' '--no-deps' 'typing-extensions>=3.7.4,<5;\
+          \ python_version<\"3.9\"' && \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef preprocess_data_component(\n    cleaned_dataset: Input[Dataset],\n\
+          \    train_dataset: Output[Dataset],\n    test_dataset: Output[Dataset],\n\
+          \    test_size: float = 0.2,\n    random_state: int = 42,\n) -> dict:\n\
+          \    \"\"\"Component 2: Perform stratified split and engineer domain water-quality\
+          \ features.\"\"\"\n    import numpy as np\n    import pandas as pd\n   \
+          \ from sklearn.model_selection import train_test_split\n\n    df = pd.read_csv(cleaned_dataset.path)\n\
+          \    label_map = {\"non_potable\": 0, \"potable\": 1}\n    feature_cols\
+          \ = [c for c in df.columns if c != \"water_quality\"]\n    X = df[feature_cols].copy()\n\
+          \    y = df[\"water_quality\"].map(label_map).astype(int)\n\n    # Leakage-free\
+          \ row-level domain feature engineering before split\n    X[\"ph_dist_neutral\"\
+          ] = (X[\"ph\"] - 7.2).abs()\n    X[\"ph_sq_dev\"] = (X[\"ph\"] - 7.2) **\
+          \ 2\n    X[\"ph_who_band\"] = ((X[\"ph\"] >= 6.5) & (X[\"ph\"] <= 8.5)).astype(float)\n\
+          \    X[\"turbidity_who_ok\"] = (X[\"turbidity\"] <= 5.0).astype(float)\n\
+          \    X[\"solids_log1p\"] = np.log1p(X[\"solids\"].clip(lower=0))\n    X[\"\
+          chloramines_dist\"] = (X[\"chloramines\"] - 7.1).abs()\n    X[\"hardness_x_turbidity\"\
+          ] = X[\"hardness\"] * X[\"turbidity\"]\n    X[\"oc_x_thm\"] = X[\"organic_carbon\"\
+          ] * X[\"trihalomethanes\"]\n\n    X_train, X_test, y_train, y_test = train_test_split(\n\
+          \        X, y, test_size=test_size, random_state=random_state, stratify=y\n\
+          \    )\n\n    train_df = X_train.copy()\n    train_df[\"target\"] = y_train.values\n\
+          \    test_df = X_test.copy()\n    test_df[\"target\"] = y_test.values\n\n\
+          \    train_df.to_csv(train_dataset.path, index=False)\n    test_df.to_csv(test_dataset.path,\
+          \ index=False)\n\n    return {\n        \"train_rows\": int(len(train_df)),\n\
+          \        \"test_rows\": int(len(test_df)),\n        \"num_features\": int(X.shape[1]),\n\
+          \    }\n\n"
+        image: python:3.11-slim
+    exec-train-model-component:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - train_model_component
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'pandas==2.3.2'\
+          \ 'scikit-learn==1.7.2' 'joblib==1.5.2' 'numpy==2.2.6'  &&  python3 -m pip\
+          \ install --quiet --no-warn-script-location 'kfp==2.17.0' '--no-deps' 'typing-extensions>=3.7.4,<5;\
+          \ python_version<\"3.9\"' && \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef train_model_component(\n    train_dataset: Input[Dataset],\n\
+          \    trained_model: Output[Model],\n) -> dict:\n    \"\"\"Component 3: Fit\
+          \ imputation/scaling + compare RandomForest and tuned SVC_RBF.\"\"\"\n \
+          \   import joblib\n    import pandas as pd\n    from sklearn.ensemble import\
+          \ RandomForestClassifier\n    from sklearn.impute import SimpleImputer\n\
+          \    from sklearn.model_selection import StratifiedKFold, cross_val_score\n\
+          \    from sklearn.pipeline import Pipeline\n    from sklearn.preprocessing\
+          \ import RobustScaler\n    from sklearn.svm import SVC\n\n    train_df =\
+          \ pd.read_csv(train_dataset.path)\n    X_train = train_df.drop(columns=[\"\
+          target\"])\n    y_train = train_df[\"target\"].astype(int)\n\n    cv = StratifiedKFold(n_splits=5,\
+          \ shuffle=True, random_state=42)\n    candidates = {\n        \"RandomForest_Tuned\"\
+          : Pipeline(\n            [\n                (\"imputer\", SimpleImputer(strategy=\"\
+          median\")),\n                (\"scaler\", RobustScaler()),\n           \
+          \     (\"clf\", RandomForestClassifier(n_estimators=400, max_depth=10, min_samples_leaf=2,\
+          \ random_state=42)),\n            ]\n        ),\n        \"SVC_RBF_Tuned\"\
+          : Pipeline(\n            [\n                (\"imputer\", SimpleImputer(strategy=\"\
+          median\")),\n                (\"scaler\", RobustScaler()),\n           \
+          \     (\"clf\", SVC(C=2.0, gamma=\"scale\", kernel=\"rbf\", probability=True,\
+          \ random_state=42)),\n            ]\n        ),\n    }\n\n    cv_scores\
+          \ = {}\n    for name, pipe in candidates.items():\n        score = float(cross_val_score(pipe,\
+          \ X_train, y_train, cv=cv, scoring=\"f1_weighted\").mean())\n        cv_scores[name]\
+          \ = round(score, 4)\n\n    best_name = max(cv_scores, key=cv_scores.get)\n\
+          \    best_pipe = candidates[best_name]\n    best_pipe.fit(X_train, y_train)\n\
+          \    joblib.dump(best_pipe, trained_model.path)\n\n    return {\"selected_model\"\
+          : best_name, \"cv_f1_scores\": cv_scores}\n\n"
+        image: python:3.11-slim
+pipelineInfo:
+  description: End-to-end MLOps pipeline for Set 6 Water Quality Classification.
+  name: set6-water-quality-ml-pipeline
+root:
+  dag:
+    tasks:
+      evaluate-model-component:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-evaluate-model-component
+        dependentTasks:
+        - preprocess-data-component
+        - train-model-component
+        inputs:
+          artifacts:
+            test_dataset:
+              taskOutputArtifact:
+                outputArtifactKey: test_dataset
+                producerTask: preprocess-data-component
+            trained_model:
+              taskOutputArtifact:
+                outputArtifactKey: trained_model
+                producerTask: train-model-component
+        taskInfo:
+          name: evaluate-model-component
+      load-data-component:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-load-data-component
+        inputs:
+          parameters:
+            input_csv:
+              componentInputParameter: input_csv
+        taskInfo:
+          name: load-data-component
+      preprocess-data-component:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-preprocess-data-component
+        dependentTasks:
+        - load-data-component
+        inputs:
+          artifacts:
+            cleaned_dataset:
+              taskOutputArtifact:
+                outputArtifactKey: cleaned_dataset
+                producerTask: load-data-component
+        taskInfo:
+          name: preprocess-data-component
+      train-model-component:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-train-model-component
+        dependentTasks:
+        - preprocess-data-component
+        inputs:
+          artifacts:
+            train_dataset:
+              taskOutputArtifact:
+                outputArtifactKey: train_dataset
+                producerTask: preprocess-data-component
+        taskInfo:
+          name: train-model-component
+  inputDefinitions:
+    parameters:
+      input_csv:
+        defaultValue: data/set6_water_quality.csv
+        isOptional: true
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.17.0

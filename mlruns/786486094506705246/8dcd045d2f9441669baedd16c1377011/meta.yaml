@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns/786486094506705246/8dcd045d2f9441669baedd16c1377011/artifacts
+end_time: 1796451537616
+entry_point_name: ''
+experiment_id: '786486094506705246'
+lifecycle_stage: active
+run_id: 8dcd045d2f9441669baedd16c1377011
+run_name: LogisticRegression_Baseline
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796451518305
+status: 3
+tags: []
+user_id: msjan

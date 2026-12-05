@@ -1,0 +1,9 @@
+artifact_location: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns/786486094506705246
+creation_time: 1796451492215
+effective_trace_archival_retention: null
+experiment_id: '786486094506705246'
+last_update_time: 1796451492215
+lifecycle_stage: active
+name: Set6_Water_Quality_Classification
+trace_location: null
+workspace: default

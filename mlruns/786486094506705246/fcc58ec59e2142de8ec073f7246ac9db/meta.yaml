@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns/786486094506705246/fcc58ec59e2142de8ec073f7246ac9db/artifacts
+end_time: 1796451545125
+entry_point_name: ''
+experiment_id: '786486094506705246'
+lifecycle_stage: active
+run_id: fcc58ec59e2142de8ec073f7246ac9db
+run_name: RandomForest_Baseline
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796451538286
+status: 3
+tags: []
+user_id: msjan

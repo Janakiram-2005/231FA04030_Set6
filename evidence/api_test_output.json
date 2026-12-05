@@ -1,0 +1,34 @@
+{
+  "health_endpoint": {
+    "status_code": 200,
+    "body": {
+      "status": "healthy",
+      "model_loaded": true,
+      "model_name": "SVC_RBF_Tuned",
+      "model_path": "C:\\Users\\msjan\\Desktop\\MLOps-Ext\\231FA04030_Set6\\models\\best_model.joblib"
+    }
+  },
+  "predict_endpoint": {
+    "status_code": 200,
+    "request": {
+      "ph": 7.476656976069016,
+      "hardness": 181.95883570722114,
+      "solids": 1459.9365291238998,
+      "chloramines": 6.859515342979399,
+      "sulfate": 234.65604195602435,
+      "conductivity": 381.1595291812391,
+      "organic_carbon": 4.217708794973316,
+      "trihalomethanes": 19.821796427322937,
+      "turbidity": 2.0952571069324595
+    },
+    "response": {
+      "prediction": "potable",
+      "prediction_code": 1,
+      "probabilities": {
+        "non_potable": 0.031371,
+        "potable": 0.968629
+      },
+      "model_name": "SVC_RBF_Tuned"
+    }
+  }
+}

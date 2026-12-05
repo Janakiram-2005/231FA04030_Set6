@@ -1,0 +1,204 @@
+{
+  "best_model_name": "SVC_RBF_Tuned",
+  "best_model_path": "C:\\Users\\msjan\\Desktop\\MLOps-Ext\\231FA04030_Set6\\models\\best_model.joblib",
+  "metrics": {
+    "accuracy": 0.8,
+    "precision": 0.8003337041156839,
+    "recall": 0.8,
+    "f1_score": 0.7999444290080577,
+    "precision_potable": 0.8103448275862069,
+    "recall_potable": 0.7833333333333333,
+    "f1_potable": 0.7966101694915254
+  },
+  "confusion_matrix": [
+    [
+      49,
+      11
+    ],
+    [
+      13,
+      47
+    ]
+  ],
+  "dataset_rows_deduplicated": 600,
+  "train_rows": 480,
+  "test_rows": 120,
+  "all_models_summary": [
+    {
+      "model_name": "LogisticRegression_Baseline",
+      "stage": "baseline",
+      "run_id": "8dcd045d2f9441669baedd16c1377011",
+      "accuracy": 0.6916666666666667,
+      "precision": 0.6917199222006113,
+      "recall": 0.6916666666666667,
+      "f1_score": 0.6916452531425794,
+      "precision_potable": 0.6885245901639344,
+      "recall_potable": 0.7,
+      "f1_potable": 0.6942148760330579,
+      "confusion_matrix": [
+        [
+          41,
+          19
+        ],
+        [
+          18,
+          42
+        ]
+      ]
+    },
+    {
+      "model_name": "RandomForest_Baseline",
+      "stage": "baseline",
+      "run_id": "fcc58ec59e2142de8ec073f7246ac9db",
+      "accuracy": 0.7416666666666667,
+      "precision": 0.7472293265132139,
+      "recall": 0.7416666666666667,
+      "f1_score": 0.7402053216006704,
+      "precision_potable": 0.7843137254901961,
+      "recall_potable": 0.6666666666666666,
+      "f1_potable": 0.7207207207207207,
+      "confusion_matrix": [
+        [
+          49,
+          11
+        ],
+        [
+          20,
+          40
+        ]
+      ]
+    },
+    {
+      "model_name": "RandomForest_Tuned",
+      "stage": "self_healing_tuned",
+      "run_id": "3a17e01230ff4aa7a11d445dedf2c1bd",
+      "accuracy": 0.775,
+      "precision": 0.775689223057644,
+      "recall": 0.775,
+      "f1_score": 0.774859287054409,
+      "precision_potable": 0.7894736842105263,
+      "recall_potable": 0.75,
+      "f1_potable": 0.7692307692307693,
+      "confusion_matrix": [
+        [
+          48,
+          12
+        ],
+        [
+          15,
+          45
+        ]
+      ]
+    },
+    {
+      "model_name": "ExtraTrees_Tuned",
+      "stage": "self_healing_tuned",
+      "run_id": "7cef9efa33f7497dbe129e75ae23586d",
+      "accuracy": 0.75,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1_score": 0.75,
+      "precision_potable": 0.75,
+      "recall_potable": 0.75,
+      "f1_potable": 0.75,
+      "confusion_matrix": [
+        [
+          45,
+          15
+        ],
+        [
+          15,
+          45
+        ]
+      ]
+    },
+    {
+      "model_name": "GradientBoosting_Tuned",
+      "stage": "self_healing_tuned",
+      "run_id": "b8da5540e1784b6f814866323fc6090b",
+      "accuracy": 0.7583333333333333,
+      "precision": 0.7618980568853844,
+      "recall": 0.7583333333333333,
+      "f1_score": 0.7575081875827469,
+      "precision_potable": 0.7924528301886793,
+      "recall_potable": 0.7,
+      "f1_potable": 0.7433628318584071,
+      "confusion_matrix": [
+        [
+          49,
+          11
+        ],
+        [
+          18,
+          42
+        ]
+      ]
+    },
+    {
+      "model_name": "XGBoost_Tuned",
+      "stage": "self_healing_tuned",
+      "run_id": "e3a200c8e8354bb7883a5a5b618bc79d",
+      "accuracy": 0.7583333333333333,
+      "precision": 0.7601398601398602,
+      "recall": 0.7583333333333333,
+      "f1_score": 0.7579130434782608,
+      "precision_potable": 0.7818181818181819,
+      "recall_potable": 0.7166666666666667,
+      "f1_potable": 0.7478260869565218,
+      "confusion_matrix": [
+        [
+          48,
+          12
+        ],
+        [
+          17,
+          43
+        ]
+      ]
+    },
+    {
+      "model_name": "SVC_RBF_Tuned",
+      "stage": "self_healing_tuned",
+      "run_id": "6be9ba3ffe9b471981fd39f6e4a01411",
+      "accuracy": 0.8,
+      "precision": 0.8003337041156839,
+      "recall": 0.8,
+      "f1_score": 0.7999444290080577,
+      "precision_potable": 0.8103448275862069,
+      "recall_potable": 0.7833333333333333,
+      "f1_potable": 0.7966101694915254,
+      "confusion_matrix": [
+        [
+          49,
+          11
+        ],
+        [
+          13,
+          47
+        ]
+      ]
+    },
+    {
+      "model_name": "Ensemble_Voting_Tuned",
+      "stage": "self_healing_ensemble",
+      "run_id": "d0462e614ea94a2cb0a13ea2cb4034c6",
+      "accuracy": 0.75,
+      "precision": 0.7511160714285715,
+      "recall": 0.75,
+      "f1_score": 0.74972191323693,
+      "precision_potable": 0.7678571428571429,
+      "recall_potable": 0.7166666666666667,
+      "f1_potable": 0.7413793103448276,
+      "confusion_matrix": [
+        [
+          47,
+          13
+        ],
+        [
+          17,
+          43
+        ]
+      ]
+    }
+  ]
+}

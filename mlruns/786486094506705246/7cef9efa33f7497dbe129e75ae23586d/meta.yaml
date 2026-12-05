@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns/786486094506705246/7cef9efa33f7497dbe129e75ae23586d/artifacts
+end_time: 1796451608466
+entry_point_name: ''
+experiment_id: '786486094506705246'
+lifecycle_stage: active
+run_id: 7cef9efa33f7497dbe129e75ae23586d
+run_name: ExtraTrees_Tuned
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796451602711
+status: 3
+tags: []
+user_id: msjan

@@ -1,0 +1,16 @@
+=== MLflow Experiment Comparison (Set6_Water_Quality_Classification) ===
+Tracking URI: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns
+Total Runs Logged: 8
+Winning Model: SVC_RBF_Tuned (Accuracy=0.8000, F1=0.7999)
+
+        tags.mlflow.runName            tags.stage  metrics.accuracy  metrics.precision  metrics.recall  metrics.f1_score                           run_id
+              SVC_RBF_Tuned    self_healing_tuned          0.800000           0.800334        0.800000          0.799944 6be9ba3ffe9b471981fd39f6e4a01411
+         RandomForest_Tuned    self_healing_tuned          0.775000           0.775689        0.775000          0.774859 3a17e01230ff4aa7a11d445dedf2c1bd
+              XGBoost_Tuned    self_healing_tuned          0.758333           0.760140        0.758333          0.757913 e3a200c8e8354bb7883a5a5b618bc79d
+     GradientBoosting_Tuned    self_healing_tuned          0.758333           0.761898        0.758333          0.757508 b8da5540e1784b6f814866323fc6090b
+           ExtraTrees_Tuned    self_healing_tuned          0.750000           0.750000        0.750000          0.750000 7cef9efa33f7497dbe129e75ae23586d
+      Ensemble_Voting_Tuned self_healing_ensemble          0.750000           0.751116        0.750000          0.749722 d0462e614ea94a2cb0a13ea2cb4034c6
+      RandomForest_Baseline              baseline          0.741667           0.747229        0.741667          0.740205 fcc58ec59e2142de8ec073f7246ac9db
+LogisticRegression_Baseline              baseline          0.691667           0.691720        0.691667          0.691645 8dcd045d2f9441669baedd16c1377011
+
+Confusion Matrix [[TN, FP], [FN, TP]]: [[49, 11], [13, 47]]

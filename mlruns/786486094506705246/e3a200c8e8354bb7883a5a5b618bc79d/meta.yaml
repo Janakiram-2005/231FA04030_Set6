@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns/786486094506705246/e3a200c8e8354bb7883a5a5b618bc79d/artifacts
+end_time: 1796451639038
+entry_point_name: ''
+experiment_id: '786486094506705246'
+lifecycle_stage: active
+run_id: e3a200c8e8354bb7883a5a5b618bc79d
+run_name: XGBoost_Tuned
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796451632741
+status: 3
+tags: []
+user_id: msjan

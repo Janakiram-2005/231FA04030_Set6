@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns/786486094506705246/models/m-c63d8d325294475380d1795bdf172af7/artifacts
+creation_timestamp: 1796451623890
+experiment_id: '786486094506705246'
+last_updated_timestamp: 1796451629144
+model_id: m-c63d8d325294475380d1795bdf172af7
+model_type: null
+name: model
+source_run_id: b8da5540e1784b6f814866323fc6090b
+status: 2
+status_message: null

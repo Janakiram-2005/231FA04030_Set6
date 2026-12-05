@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/msjan/Desktop/MLOps-Ext/231FA04030_Set6/mlruns/786486094506705246/8dfc6afb13fc4fdbb9d77bfe0ebaf0fe/artifacts
+deleted_time: 1796451753651
+end_time: 1796451501726
+entry_point_name: ''
+experiment_id: '786486094506705246'
+lifecycle_stage: deleted
+run_id: 8dfc6afb13fc4fdbb9d77bfe0ebaf0fe
+run_name: LogisticRegression_Baseline
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796451493708
+status: 4
+tags: []
+user_id: msjan

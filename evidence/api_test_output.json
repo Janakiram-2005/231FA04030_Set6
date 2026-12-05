@@ -1,14 +1,15 @@
 {
+  "deployment_mode": "docker_container (mlops-api -> mlops-container:8000)",
   "health_endpoint": {
     "status_code": 200,
     "body": {
       "status": "healthy",
       "model_loaded": true,
       "model_name": "SVC_RBF_Tuned",
-      "model_path": "C:\\Users\\msjan\\Desktop\\MLOps-Ext\\231FA04030_Set6\\models\\best_model.joblib"
+      "model_path": "/app/models/best_model.joblib"
     }
   },
-  "predict_endpoint": {
+  "predict_potable_sample": {
     "status_code": 200,
     "request": {
       "ph": 7.476656976069016,
@@ -27,6 +28,29 @@
       "probabilities": {
         "non_potable": 0.031371,
         "potable": 0.968629
+      },
+      "model_name": "SVC_RBF_Tuned"
+    }
+  },
+  "predict_non_potable_sample": {
+    "status_code": 200,
+    "request": {
+      "ph": 6.841258272581298,
+      "hardness": 189.3224923876402,
+      "solids": 1542.167339706014,
+      "chloramines": 3.5968777832305228,
+      "sulfate": 313.97322319380083,
+      "conductivity": 498.860292158335,
+      "organic_carbon": 8.720329503120563,
+      "trihalomethanes": 76.53110867684948,
+      "turbidity": 3.367048492340044
+    },
+    "response": {
+      "prediction": "non_potable",
+      "prediction_code": 0,
+      "probabilities": {
+        "non_potable": 0.654703,
+        "potable": 0.345297
       },
       "model_name": "SVC_RBF_Tuned"
     }
